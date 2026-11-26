@@ -46,22 +46,22 @@ async function firebaseBackend(cfg) {
     emailUp: (e, pw) => authM.createUserWithEmailAndPassword(auth, e, pw),
     reset: (e) => authM.sendPasswordResetEmail(auth, e),
     signOut: () => authM.signOut(auth),
-    async readMeta(uid) { const d = await fs.getDoc(fs.doc(db, 'users', uid)); return d.exists() ? d.data() : null; },
+    async readMeta(uid) { const d = await fs.getDoc(fs.doc(db, 'users', uid, 'apps', 'simple')); return d.exists() ? d.data() : null; },
     async readChunks(uid, n) {
-      const parts = await Promise.all(Array.from({ length: n }, (_, i) => fs.getDoc(fs.doc(db, 'users', uid, 'chunks', 'c' + i))));
+      const parts = await Promise.all(Array.from({ length: n }, (_, i) => fs.getDoc(fs.doc(db, 'users', uid, 'apps', 'simple', 'chunks', 'c' + i))));
       return parts.map((d) => d.data()?.d || '').join('');
     },
     async write(uid, meta, chunks, oldN = 0) {
       const b = fs.writeBatch(db);
-      chunks.forEach((d, i) => b.set(fs.doc(db, 'users', uid, 'chunks', 'c' + i), { d }));
-      for (let i = chunks.length; i < oldN; i++) b.delete(fs.doc(db, 'users', uid, 'chunks', 'c' + i));
-      b.set(fs.doc(db, 'users', uid), meta);
+      chunks.forEach((d, i) => b.set(fs.doc(db, 'users', uid, 'apps', 'simple', 'chunks', 'c' + i), { d }));
+      for (let i = chunks.length; i < oldN; i++) b.delete(fs.doc(db, 'users', uid, 'apps', 'simple', 'chunks', 'c' + i));
+      b.set(fs.doc(db, 'users', uid, 'apps', 'simple'), meta);
       await b.commit();
     },
     async remove(uid, n) {
       const b = fs.writeBatch(db);
-      for (let i = 0; i < n; i++) b.delete(fs.doc(db, 'users', uid, 'chunks', 'c' + i));
-      b.delete(fs.doc(db, 'users', uid)); await b.commit();
+      for (let i = 0; i < n; i++) b.delete(fs.doc(db, 'users', uid, 'apps', 'simple', 'chunks', 'c' + i));
+      b.delete(fs.doc(db, 'users', uid, 'apps', 'simple')); await b.commit();
     },
   };
 }
@@ -108,7 +108,7 @@ async function upload(rec) {
 async function download(meta) {
   const text = await backend.readChunks(user.uid, meta.n);
   const rec = JSON.parse(text);
-  if (rec.app !== 'dinerico') throw new Error('Datos de la nube no válidos');
+  if (rec.app !== store.APP) throw new Error('Datos de la nube no válidos');
   return rec;
 }
 

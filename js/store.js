@@ -1,11 +1,12 @@
 // Persistencia local (IndexedDB con respaldo en localStorage), cifrado con PIN y copias.
-import { defaultState, migrate } from './defaults.js';
+import { defaultState, migrate } from './model.js';
 import { debounce, today } from './util.js';
 
-const DB_NAME = 'dinerico';
+const DB_NAME = 'dinerico2';
 const STORE = 'kv';
+export const APP = 'dinerico2';
 const KEY = 'state';
-const LS_KEY = 'dinerico-state';
+const LS_KEY = 'dinerico2-state';
 
 // ---------- IndexedDB mínimo ----------
 function idb() {
@@ -63,7 +64,7 @@ export async function deriveKey(pin, saltB64) {
 async function encrypt(obj, key, salt) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)));
-  return { app: 'dinerico', v: 1, enc: true, salt, iv: b64(iv), data: b64big(ct) };
+  return { app: APP, v: 1, enc: true, salt, iv: b64(iv), data: b64big(ct) };
 }
 async function decrypt(rec, key) {
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, key, unb64(rec.data));
@@ -113,7 +114,7 @@ async function persistNow({ touch = true } = {}) {
   if (!state) return;
   dirty = false;
   if (touch) state.meta.savedAt = new Date().toISOString();
-  const rec = cryptoKey ? await encrypt(state, cryptoKey, salt) : { app: 'dinerico', v: 1, enc: false, state };
+  const rec = cryptoKey ? await encrypt(state, cryptoKey, salt) : { app: APP, v: 1, enc: false, state };
   rec.savedAt = state.meta.savedAt;
   await rawSet(rec);
   if (touch) persistHook?.(rec);
@@ -133,8 +134,8 @@ export async function adoptRecord(rec) {
 }
 /** Marca de qué fue lo último sincronizado, fuera del estado para no alterar savedAt. */
 export const syncMark = {
-  get() { try { return JSON.parse(localStorage.getItem('dinerico-sync') || '{}'); } catch { return {}; } },
-  set(v) { try { localStorage.setItem('dinerico-sync', JSON.stringify(v)); } catch { /* */ } },
+  get() { try { return JSON.parse(localStorage.getItem('dinerico2-sync') || '{}'); } catch { return {}; } },
+  set(v) { try { localStorage.setItem('dinerico2-sync', JSON.stringify(v)); } catch { /* */ } },
 };
 const persistSoon = debounce(() => persistNow().catch((e) => console.error(e)), 250);
 
@@ -164,7 +165,7 @@ export async function setPin(pin) {
 
 export async function wipe() {
   try { const db = await idb(); db.transaction(STORE, 'readwrite').objectStore(STORE).delete(KEY); } catch { /* */ }
-  try { localStorage.removeItem(LS_KEY); localStorage.removeItem('dinerico-sync'); localStorage.removeItem('dinerico-wizard'); } catch { /* */ }
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem('dinerico2-sync'); localStorage.removeItem('dinerico2-start'); } catch { /* */ }
   state = defaultState(); cryptoKey = null; salt = null;
 }
 
@@ -177,7 +178,7 @@ export async function requestPersistence() {
 export async function exportBackup({ encrypted = true } = {}) {
   const copy = { ...state };
   const rec = encrypted && cryptoKey ? await encrypt(copy, cryptoKey, salt)
-    : { app: 'dinerico', v: 1, enc: false, state: copy };
+    : { app: APP, v: 1, enc: false, state: copy };
   rec.exportedAt = new Date().toISOString();
   const blob = new Blob([JSON.stringify(rec)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -191,7 +192,7 @@ export async function exportBackup({ encrypted = true } = {}) {
 /** Lee un archivo de copia. Si está cifrado hace falta el PIN con el que se exportó. */
 export async function readBackup(text, pin) {
   const rec = JSON.parse(text);
-  if (rec.app !== 'dinerico') throw new Error('El archivo no es una copia de Dinerico');
+  if (rec.app !== APP) throw new Error('El archivo no es una copia de Dinerico');
   if (!rec.enc) return migrate(rec.state);
   if (!pin) { const e = new Error('PIN requerido'); e.needPin = true; throw e; }
   const key = await deriveKey(pin, rec.salt);

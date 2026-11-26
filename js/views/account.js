@@ -18,7 +18,7 @@ export function loginSheet({ title = 'Tu cuenta Dinerico' } = {}) {
       <div class="grid2"><button class="btn primary" data-in>Entrar</button><button type="button" class="btn" data-up>Crear cuenta</button></div>
       <button type="button" class="btn ghost small" data-reset>He olvidado la contraseña</button>
     </form>
-    <p class="small muted mt">🔒 Si activas el PIN, los datos se suben cifrados con él: ni siquiera el servidor puede leerlos.</p>`, (el, close) => {
+    <p class="small muted mt">🔒 Tus datos solo los puedes ver tú con tu cuenta.</p>`, (el, close) => {
     const f = el.querySelector('#lf'); const err = el.querySelector('#lerr');
     const run = async (btn, fn, okMsg) => {
       err.hidden = true; const t = btn.textContent; btn.disabled = true; btn.textContent = '…';

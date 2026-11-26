@@ -238,3 +238,26 @@ details summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 .right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .right small { font-size: .76rem; }
 b.txt { color: var(--text); }
+
+/* ---------- Dinerico simple ---------- */
+.tabs a { position: relative; }
+.dot { position: absolute; top: 8px; left: calc(50% + 10px); width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+.payday { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; text-align: left; color: var(--text); font: inherit; cursor: pointer;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--card)), var(--card)); }
+.payday > span:first-child { font-size: 1.8rem; } .payday div { flex: 1; display: flex; flex-direction: column; } .payday small { color: var(--muted); }
+.week .big { font-size: 2.4rem; }
+.big-btn { padding: 14px; font-size: 1.05rem; margin-bottom: 12px; border-radius: 14px; }
+.wf { display: flex; flex-direction: column; margin-top: 6px; }
+.wf-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.wf-row span { display: flex; flex-direction: column; } .wf-row small { color: var(--muted); font-size: .74rem; }
+.wf-row.in b { color: var(--good); } .wf-row.out b { color: var(--text); font-weight: 600; }
+.wf-row.total { border-bottom: 0; padding-top: 10px; font-size: 1.05rem; } .wf-row.total b { color: var(--accent); font-size: 1.2rem; } .wf-row.total.neg b { color: var(--bad); }
+.pot { display: flex; justify-content: space-between; align-items: baseline; width: 100%; background: none; border: 0; padding: 8px 0; color: var(--text); font: inherit; cursor: pointer; border-bottom: 1px solid var(--line); }
+.pot small { color: var(--muted); font-weight: 500; }
+.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cat input { display: none; }
+.cat span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; background: var(--soft); font-size: .8rem; cursor: pointer; border: 2px solid transparent; }
+.cat span i { font-style: normal; font-size: 1.4rem; }
+.cat input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.fixrow { display: grid; grid-template-columns: 1fr 100px 36px; gap: 6px; margin-bottom: 6px; align-items: center; }
+.sec { margin: 16px 2px 8px; } .sec h3 { margin: 0; }

@@ -1,25 +1,21 @@
 # Dinerico
 
-Una app web instalable (PWA) para llevar el control completo de tus finanzas personales: movimientos, presupuestos, planes de ahorro, objetivos, inversiones, deudas, patrimonio neto y fiscalidad del ahorro en España.
+App web instalable (PWA) para llevar tus finanzas con un método sencillo:
 
-Todo se guarda **en el dispositivo de cada persona** (IndexedDB), sin servidor ni cuentas, y si quieres se cifra con un PIN (AES-256-GCM, clave derivada con PBKDF2). Cualquiera que abra la URL tiene su propia app vacía, que configura con el asistente inicial.
+1. **Cobras** → Dinerico te pregunta cuánto ha entrado.
+2. **Apartas** la inversión y los **gastos fijos** del mes.
+3. **Vives con un presupuesto semanal** que se repone cada lunes (repones lo que gastaste).
+4. **Lo que queda** se reparte entre colchón, objetivos y una **hucha libre** para caprichos u ofertas. Lo que sobra de las semanas va al ahorro al cerrar el mes.
 
-## Funciones
+## Pantallas
 
-- **Asistente inicial**: perfil, ingresos, pagas extra, día de cobro, cuentas, gastos fijos, objetivos, inversiones, reglas de ahorro y PIN. Al terminar crea los recurrentes y unos presupuestos orientativos.
-- **Mes elegible**: mes natural o de nómina a nómina (con opción de adelantarlo al viernes si el cobro cae en fin de semana).
-- **Movimientos**: gasto, ingreso, traspaso entre cuentas (sin duplicar), ajuste de saldo. Alta rápida con las categorías que más usas. Búsqueda y filtros.
-- **Recurrentes**: nómina, recibos, suscripciones y aportaciones periódicas a fondos. Se apuntan solos o piden confirmación si el importe varía.
-- **Plan del mes**: reparto sugerido y ajustable (colchón → objetivos por prioridad → inversión → margen libre), que se adapta a lo que cobras ese mes. Presupuestos por categoría con sugerencia según tu gasto real.
-- **Objetivos**: con fecha y prioridad. Calcula cuánto apartar al mes y avisa si vas por detrás. El fondo de emergencia calcula su meta con tus gastos esenciales.
-- **Inversiones**: fondos, ETF, acciones, cripto, planes de pensiones, depósitos y otros bienes. FIFO, traspasos entre fondos sin tributar, dividendos con retención y comisiones. Precios automáticos para cripto (CoinGecko) y para acciones/ETF (Alpha Vantage, con clave gratuita); el resto se actualiza a mano.
-- **Fiscalidad**: ganancias y pérdidas realizadas por año, aviso de la regla anti-recompra (2 meses / 1 año), rendimientos del capital mobiliario, compensación del 25 % y cuota estimada con los tramos del ahorro de 2026 (editables).
-- **Deudas**: préstamos e hipotecas con tabla de amortización y simulación de amortizar anticipadamente, rentings (como compromiso) y deudas con personas.
-- **Patrimonio neto**: foto mensual automática, evolución y composición.
-- **Informe mensual**: puntuación, qué ha ido bien, en qué te pasaste, comparación con tu media, gastos hormiga, suscripciones y sugerencias.
-- **Simuladores**: interés compuesto, cuánto ahorrar para una meta, fondo de emergencia, independencia financiera (FIRE), préstamos y coste de un hábito.
-- **Multidivisa**: tipos del BCE (Frankfurter) con la opción de fijarlos a mano.
-- **Avisos** dentro de la app, **tema claro/oscuro**, **modo discreto** (ocultar importes), **copias de seguridad** (cifradas si hay PIN) y **exportación CSV**.
+- **Inicio**: lo que te queda esta semana (y cuánto al día), el desglose del mes y tu dinero apartado.
+- **Gastos**: gastos por semana con lo que sobró o te pasaste; filtro por categoría (comida, súper, ocio, transporte, compras, otros). Cada gasto sale de la semana o de la hucha.
+- **Ahorro**: colchón (meses de vida cubiertos), hucha libre, objetivos con plazo e inversiones (lo metido, lo que vale y la ganancia).
+- **Informe**: ahorrado e invertido del mes, semanas frente al presupuesto, en qué se va el dinero, consejos y comparación con meses anteriores.
+- **Ajustes** (⚙️): sueldo, día de cobro, presupuesto semanal, inversión mensual, gastos fijos, cuenta en la nube, copias.
+
+Reparto recomendado de lo que queda: la mitad al colchón mientras no cubra los meses elegidos; después, lo que necesitan los objetivos para llegar a su fecha (hasta el 60 % del resto); y lo demás, a la hucha libre. Todo editable antes de aceptarlo.
 
 ## Publicarla en GitHub Pages
 
@@ -91,12 +87,11 @@ manifest.webmanifest  datos de instalación (PWA)
 sw.js                 caché para funcionar sin conexión
 css/app.css           estilos
 js/app.js             arranque, bloqueo y enrutado (#/ruta)
-js/store.js           guardado, cifrado y copias
-js/defaults.js        estado inicial, categorías, perfiles y tramos fiscales
-js/calc.js            cálculos: periodos, saldos, FIFO, impuestos, reparto, informe, avisos
-js/prices.js          tipos de cambio y precios en línea
-js/forms.js           formularios
+js/store.js           guardado local y copias
+js/model.js           modelo de datos y categorías
+js/calc.js            semanas, meses, bolsas, reparto e informe
+js/actions.js         apuntar gasto, nómina y reparto, bolsas, fijos
+js/cloud.js           cuenta (Firebase) y sincronización
 js/views/*.js         pantallas
 ```
 
-La fiscalidad es una estimación para planificar; no sustituye al borrador de la Agencia Tributaria ni a un asesor.

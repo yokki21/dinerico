@@ -1,7 +1,7 @@
 {
   "name": "Dinerico",
   "short_name": "Dinerico",
-  "description": "Finanzas personales, presupuestos, ahorro e inversiones. Tus datos se quedan en tu dispositivo.",
+  "description": "Cobras, apartas lo fijo, vives con un presupuesto semanal y lo que sobra se ahorra.",
   "lang": "es",
   "start_url": "./#/inicio",
   "scope": "./",
