@@ -69,13 +69,12 @@ Sin configurar nada, Dinerico guarda los datos solo en el dispositivo. Para que 
 6. **⚙ Configuración del proyecto › Tus apps › Web (`</>`)**, regístrala como `Dinerico` (sin Hosting) y copia el objeto `firebaseConfig`.
 7. Pégalo en `js/cloud-config.js` (`export const firebaseConfig = { ... };`), sube `VERSION` en `sw.js` y haz `git push`.
 
-La `apiKey` de Firebase no es secreta: identifica el proyecto, y la seguridad la dan las reglas del paso 5. Si el usuario tiene PIN, los datos se suben cifrados con él (AES-256) y ni el administrador del proyecto puede leerlos.
+La `apiKey` de Firebase no es secreta: identifica el proyecto, y la seguridad la dan las reglas del paso 5.
 
 ## Datos y privacidad
 
 - Sin cuenta, cada navegador guarda sus propios datos; para pasar a otro móvil se usa una copia (**Ajustes → Copias de seguridad**). Con cuenta se sincronizan solos.
 - Borrar los datos del navegador borra los de la app. Dinerico recuerda hacer copia cada 14 días (configurable).
-- Si activas el PIN y lo olvidas, los datos cifrados no se pueden recuperar.
 - Lo que escribes en el asistente se guarda al momento como borrador: si sales de la app y vuelves, sigue ahí.
 - Las conexiones externas son Firebase (solo si hay cuenta) y las de tipos de cambio y precios: `api.frankfurter.dev`, `api.coingecko.com` y `www.alphavantage.co` (solo si pones tu clave).
 
